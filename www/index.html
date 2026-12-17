@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Tour Planner 1.0</title>
+<meta name="claude:search" content="Tour Planner 1.0 is a mobile-friendly trip planning app. Plan tour stages, keep a to-do list with alarms, packing and availability checklists, a calendar, calculator, expense tracker and group fund tracker with graphs. Works in English, Bengali and Hindi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f6f8;--cd:#fff;--tx:#1b2330;--mu:#667085;--pr:#0e7c86;--bd:#e0e4e9;--rd:#d92d20;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11151b;--cd:#1b222b;--tx:#e8ecf1;--mu:#9aa5b4;--pr:#3bb5c0;--bd:#2d3744;--rd:#f97066;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11151b;--cd:#1b222b;--tx:#e8ecf1;--mu:#9aa5b4;--pr:#3bb5c0;--bd:#2d3744;--rd:#f97066;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,"Noto Sans Bengali","Noto Sans Devanagari",sans-serif;padding-bottom:76px}
+header{display:flex;justify-content:space-between;align-items:center;padding:4px 10px;background:var(--pr);color:#fff}
+header b{font-size:15px}.hb{background:#fff3;color:#fff;border:0;border-radius:8px;padding:2px 8px}select,input,button{font:inherit}
+header select{background:#fff3;color:#fff;border:0;border-radius:8px;padding:2px 4px}header option{color:#000}
+main{padding:8px;max-width:640px;margin:auto}
+.c{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+h3{margin:0 0 8px;font-size:15px}
+input,select{width:100%;padding:9px;margin:3px 0;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+.r{display:flex;gap:6px;align-items:center}.r>*{flex:1}.r>.s{flex:0 0 auto;width:auto}
+button.p{background:var(--pr);color:#fff;border:0;border-radius:8px;padding:9px 14px;margin-top:4px}
+button.x{background:none;border:0;color:var(--rd);font-size:18px;flex:0 0 auto;width:auto}
+.i{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--bd)}.i span{flex:1}.i small{color:var(--mu);display:block}
+.d{text-decoration:line-through;color:var(--mu)}input[type=checkbox]{width:20px;height:20px;flex:0 0 auto}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin:4px 0 8px}.bar i{display:block;height:100%;background:var(--pr)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--cd);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;border:0;padding:8px 2px;color:var(--mu);font-size:11px}nav button.a{color:var(--pr);font-weight:700}nav em{display:block;font-style:normal;font-size:20px}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}.g div{padding:8px 0;border-radius:8px;position:relative}.g .h{color:var(--mu);font-size:12px}
+.g .k{background:var(--bg);cursor:pointer}.g .k.t{outline:2px solid var(--pr)}.g .k.v{background:var(--pr);color:#fff}.g .k u{position:absolute;bottom:2px;left:50%;width:5px;height:5px;margin-left:-2px;border-radius:50%;background:var(--rd)}
+canvas{width:100%;height:180px}
+.cb{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.cb button{padding:16px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:20px}.cb .o{background:var(--pr);color:#fff}
+.ds{font-size:28px;text-align:right;padding:10px;background:var(--bg);border-radius:8px;min-height:50px;word-break:break-all}
+#al{display:none;position:fixed;inset:0;background:#000a;z-index:9;align-items:center;justify-content:center}#al div{background:var(--cd);padding:24px;border-radius:16px;text-align:center;max-width:300px}
+.m{color:var(--mu);font-size:12px}
+.ov{display:none;position:fixed;inset:0;background:#000a;z-index:8;align-items:center;justify-content:center;padding:14px}.bx{background:var(--cd);padding:14px;border-radius:14px;width:100%;max-width:420px;max-height:90vh;overflow:auto}textarea{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);margin:6px 0}details{margin:6px 0}summary{color:var(--pr);font-weight:600}
+</style></head><body>
+<header><b>🧳 Tour Planner 1.1</b><div><button class="hb" onclick="bkOpen()">💾</button> <select id="lg" onchange="S.lang=this.value;sv();R()"><option value="en">English</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option></select></div></header>
+<main id="app"></main><nav id="nv"></nav>
+<div id="bo" class="ov"></div><div id="al"><div><h2 id="at"></h2><p id="ax"></p><button class="p" onclick="stopAl()" id="ab"></button></div></div>
+<script>
+const L={en:{plan:'Plan',todo:'To-Do',lists:'Lists',cal:'Calendar',money:'Money',calc:'Calc',trip:'Trip name',from:'Start',to:'End',stages:'Stages',stage:'Stage name',date:'Date',time:'Time',note:'Note',add:'Add',task:'Task',imp:'Important',notif:'Enable notifications',alnote:'Alarms ring even when the app is closed (installed APK)',avail:'Product availability',pack:'Packing',item:'Item',members:'Members',member:'Member name',contrib:'Contribution',amount:'Amount',exps:'Expenses',exT:'Expense details',cat:'Category',paid:'Paid by',food:'Food',stay:'Stay',travel:'Travel',shop:'Shopping',other:'Other',coll:'Total collected',spent:'Total spent',bal:'Balance',share:'Per-person share',net:'Refund / Due',cC:'Contribution graph',cE:'Expense graph',cL:'Checklist graph',empty:'Nothing yet',ok:'Dismiss',ring:'⏰ Reminder',sel:'Select',bk:'Backup & Restore',bkS:'Save backup file',bkN:'Uninstalling the app deletes all data. Save the file (WhatsApp/Drive), then restore it after reinstalling.',bkP:'Paste backup text here',bkC:'Copy text',bkR:'Restore',all:'All days',fromC:'Add from checklist',who:'Name / Person',view:'View by person'},
+bn:{plan:'পরিকল্পনা',todo:'করণীয়',lists:'চেকলিস্ট',cal:'ক্যালেন্ডার',money:'টাকা',calc:'ক্যালকুলেটর',trip:'ভ্রমণের নাম',from:'শুরু',to:'শেষ',stages:'ধাপ',stage:'ধাপের নাম',date:'তারিখ',time:'সময়',note:'নোট',add:'যোগ করুন',task:'কাজ',imp:'গুরুত্বপূর্ণ',notif:'নোটিফিকেশন চালু করুন',alnote:'অ্যাপ বন্ধ থাকলেও অ্যালার্ম বাজবে (ইনস্টল করা APK)',avail:'পণ্যের প্রাপ্যতা',pack:'প্যাকিং',item:'আইটেম',members:'সদস্য',member:'সদস্যের নাম',contrib:'অবদান',amount:'পরিমাণ',exps:'খরচ',exT:'খরচের বিবরণ',cat:'ক্যাটাগরি',paid:'কে দিয়েছে',food:'খাবার',stay:'থাকা',travel:'যাতায়াত',shop:'কেনাকাটা',other:'অন্যান্য',coll:'মোট জমা',spent:'মোট খরচ',bal:'ব্যালেন্স',share:'প্রতি জনের ভাগ',net:'ফেরত / বাকি',cC:'অবদানের গ্রাফ',cE:'খরচের গ্রাফ',cL:'চেকলিস্ট গ্রাফ',empty:'কিছু নেই',ok:'বন্ধ করুন',ring:'⏰ রিমাইন্ডার',sel:'বাছুন',bk:'ব্যাকআপ ও রিস্টোর',bkS:'ব্যাকআপ ফাইল সেভ করুন',bkN:'অ্যাপ আনইনস্টল করলে সব তথ্য মুছে যায়। ফাইলটি (WhatsApp/Drive-এ) সেভ করুন, আবার ইনস্টল করে রিস্টোর করুন।',bkP:'এখানে ব্যাকআপ টেক্সট পেস্ট করুন',bkC:'টেক্সট কপি',bkR:'রিস্টোর',all:'সব দিন',fromC:'চেকলিস্ট থেকে যোগ করুন',who:'নাম / ব্যক্তি',view:'ব্যক্তি অনুযায়ী দেখুন'},
+hi:{plan:'योजना',todo:'कार्य',lists:'चेकलिस्ट',cal:'कैलेंडर',money:'पैसा',calc:'कैलकुलेटर',trip:'यात्रा का नाम',from:'शुरू',to:'अंत',stages:'चरण',stage:'चरण का नाम',date:'तारीख',time:'समय',note:'नोट',add:'जोड़ें',task:'कार्य',imp:'ज़रूरी',notif:'नोटिफ़िकेशन चालू करें',alnote:'ऐप बंद होने पर भी अलार्म बजेगा (इंस्टॉल किया APK)',avail:'सामान उपलब्धता',pack:'पैकिंग',item:'आइटम',members:'सदस्य',member:'सदस्य का नाम',contrib:'योगदान',amount:'राशि',exps:'खर्च',exT:'खर्च विवरण',cat:'श्रेणी',paid:'किसने दिया',food:'खाना',stay:'ठहरना',travel:'यात्रा',shop:'खरीदारी',other:'अन्य',coll:'कुल जमा',spent:'कुल खर्च',bal:'बचत',share:'प्रति व्यक्ति हिस्सा',net:'वापसी / बाकी',cC:'योगदान ग्राफ',cE:'खर्च ग्राफ',cL:'चेकलिस्ट ग्राफ',empty:'कुछ नहीं',ok:'बंद करें',ring:'⏰ रिमाइंडर',sel:'चुनें',bk:'बैकअप और रिस्टोर',bkS:'बैकअप फ़ाइल सेव करें',bkN:'ऐप अनइंस्टॉल करने पर सारा डेटा मिट जाता है। फ़ाइल (WhatsApp/Drive में) सेव करें, फिर इंस्टॉल करके रिस्टोर करें।',bkP:'यहाँ बैकअप टेक्स्ट पेस्ट करें',bkC:'टेक्स्ट कॉपी',bkR:'रिस्टोर',all:'सभी दिन',fromC:'चेकलिस्ट से जोड़ें',who:'नाम / व्यक्ति',view:'व्यक्ति के अनुसार देखें'}};
+let S;try{S=JSON.parse(localStorage.getItem('tp1'))}catch(e){}
+S=S||{lang:'en',trip:{n:'',f:'',e:''},st:[],td:[],av:[],pk:[],ex:[],mem:[],con:[]};
+const sv=()=>{try{localStorage.setItem('tp1',JSON.stringify(S))}catch(e){}};
+const t=k=>(L[S.lang]||L.en)[k]||L.en[k]||k,$=s=>document.querySelector(s),V=i=>$('#'+i).value,uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PAL=['#0e7c86','#f79009','#7a5af8','#d92d20','#12b76a','#2e90fa'];
+let tab='plan',cm=new Date(),sd=null,cx='',ts='',tall=false,mv='';ts=ymd0(new Date());
+function ymd0(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const tabs=[['plan','🗺️'],['todo','✅'],['lists','📋'],['cal','📅'],['money','💰'],['calc','🧮']];
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const inp=(i,p,ty='text')=>`<input id="${i}" type="${ty}" placeholder="${p}" ${ty=='date'?`title="${p}"`:''}>`;
+const del=(a,i)=>`<button class="x" onclick="rm('${a}','${i}')">✕</button>`;
+function rm(a,i){if(a=='td')S.td.filter(x=>x.id==i).forEach(nCan);S[a]=S[a].filter(x=>x.id!=i);if(a=='mem'){S.con=S.con.filter(c=>c.m!=i)}sv();R()}
+function tg(a,i){const x=S[a].find(x=>x.id==i);x.done=!x.done;if(a=='td')x.done?nCan(x):nSch(x);sv();R()}
+function addTo(a,o){const x={id:uid(),...o};S[a].push(x);if(a=='td')nSch(x).then(sv);sv();R()}
+const sum=a=>a.reduce((s,x)=>s+(+x.a||0),0),nm=id=>(S.mem.find(m=>m.id==id)||{}).n||'-';
+const lc=()=>S.lang=='en'?'en-US':S.lang+'-IN';
+function evm(){const ev={};S.st.forEach(x=>x.d&&(ev[x.d]=ev[x.d]||[]).push('📍 '+x.n));S.td.forEach(x=>x.d&&(ev[x.d]=ev[x.d]||[]).push((x.imp?'⭐ ':'✅ ')+x.t+(x.tm?' '+x.tm:'')));return ev}
+function cgrid(sel,fn,ev){const y=cm.getFullYear(),m=cm.getMonth(),f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();let c='';
+for(let i=0;i<7;i++)c+=`<div class="h">${new Date(2023,0,1+i).toLocaleDateString(lc(),{weekday:'short'})}</div>`;for(let i=0;i<f;i++)c+='<div></div>';
+for(let d=1;d<=n;d++){const k=ymd(new Date(y,m,d));c+=`<div class="k ${k==ymd(new Date())?'t':''} ${k==sel?'v':''}" onclick="${fn}('${k}')">${d}${ev[k]?'<u></u>':''}</div>`}
+return `<div class="r"><button class="p s" onclick="cm=new Date(${y},${m-1},1);R()">‹</button><h3 style="text-align:center;margin:0">${cm.toLocaleDateString(lc(),{month:'long',year:'numeric'})}</h3><button class="p s" onclick="cm=new Date(${y},${m+1},1);R()">›</button></div><div class="g">${c}</div>`}
+const pickT=k=>{ts=k;R()},pickC=k=>{sd=k;R()};
+const bkData=()=>JSON.stringify({app:'TourPlanner',v:1,d:S});
+const x0=x=>x.d||'9';
+function bkOpen(){const d=$('#bo');d.style.display='flex';d.innerHTML=`<div class="bx"><h3>💾 ${t('bk')}</h3><button class="p" onclick="bkSave()">${t('bkS')}</button><p class="m">${t('bkN')}</p><textarea id="bt" rows="4" placeholder="${t('bkP')}"></textarea><div class="r"><button class="p" onclick="bkCopy()">${t('bkC')}</button><button class="p" onclick="bkRes()">${t('bkR')}</button></div><input type="file" id="bf" accept=".json,.txt" onchange="bkFile(this)"><button class="p" style="background:var(--mu)" onclick="$('#bo').style.display='none'">${t('ok')}</button></div>`}
+async function bkSave(){const j=bkData(),n='tour-planner-backup-'+ymd(new Date())+'.json';$('#bt').value=j;
+try{const f=new File([j],n,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:n});return}}catch(e){}
+try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download=n;a.click()}catch(e){}}
+function bkCopy(){const e=$('#bt');if(!e.value)e.value=bkData();e.select();try{navigator.clipboard.writeText(e.value)}catch(x){document.execCommand('copy')}}
+function bkRes(){try{const o=JSON.parse($('#bt').value);if(!o||o.app!='TourPlanner')throw 0;S=Object.assign({lang:'en',trip:{n:'',f:'',e:''},st:[],td:[],av:[],pk:[],ex:[],mem:[],con:[]},o.d);sv();$('#bo').style.display='none';R();S.td.forEach(nSch)}catch(e){$('#bt').value='';$('#bt').placeholder='✗ Invalid backup'}}
+function bkFile(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#bt').value=r.result;bkRes()};r.readAsText(f)}
+const V_={
+plan(){const T=S.trip,st=[...S.st].sort((a,b)=>(a.d||'').localeCompare(b.d||''));
+return `<div class="c"><h3>🧳 ${t('trip')}</h3><input value="${esc(T.n)}" placeholder="${t('trip')}" onchange="S.trip.n=this.value;sv()"><div class="r"><input type="date" value="${T.f}" title="${t('from')}" onchange="S.trip.f=this.value;sv()"><input type="date" value="${T.e}" title="${t('to')}" onchange="S.trip.e=this.value;sv()"></div></div>
+<div class="c"><h3>📍 ${t('stages')}</h3>${inp('a1',t('stage'))}<div class="r">${inp('a2',t('date'),'date')}${inp('a3',t('note'))}</div><button class="p" onclick="V('a1')&&addTo('st',{n:V('a1'),d:V('a2'),o:V('a3')})">${t('add')}</button>
+${st.map(x=>`<div class="i"><input type="checkbox" ${x.done?'checked':''} onchange="tg('st','${x.id}')"><span class="${x.done?'d':''}">${esc(x.n)}<small>${x.d||''} ${esc(x.o||'')}</small></span>${del('st',x.id)}</div>`).join('')||`<p class="m">${t('empty')}</p>`}</div>`},
+todo(){const dl=new Date(ts+'T00:00').toLocaleDateString(lc(),{weekday:'long',day:'numeric',month:'long',year:'numeric'}),l=S.td.filter(x=>tall||x.d==ts).sort((a,b)=>((tall?x0(a):'')+(a.tm||'')).localeCompare((tall?x0(b):'')+(b.tm||''))),ci=[...S.av,...S.pk].map(x=>x.n).filter(n=>!S.td.some(x=>x.t==n&&x.d==ts));
+return `<div class="c">${cgrid(ts,'pickT',evm())}</div><div class="c"><h3>📆 ${dl}</h3>${inp('a1',t('task'))}<div class="r">${inp('a3',t('time'),'time')}<label class="r"><input type="checkbox" id="a4" class="s"><span>⭐ ${t('imp')}</span></label></div>
+<button class="p" onclick="V('a1')&&addTo('td',{t:V('a1'),d:ts,tm:V('a3'),imp:$('#a4').checked})">${t('add')}</button> <button class="p" onclick="window.Notification&&Notification.requestPermission()">🔔 ${t('notif')}</button><p class="m">${t('alnote')}</p>
+<details><summary>📋 ${t('fromC')}</summary>${ci.map(n=>`<div class="i"><span>${esc(n)}</span><button class="p s" data-n="${esc(n)}" onclick="addTo('td',{t:this.dataset.n,d:ts,tm:''})">+</button></div>`).join('')||`<p class="m">${t('empty')}</p>`}</details>
+<label class="r"><input type="checkbox" class="s" ${tall?'checked':''} onchange="tall=this.checked;R()"><span>${t('all')}</span></label>
+${l.map(x=>`<div class="i"><input type="checkbox" ${x.done?'checked':''} onchange="tg('td','${x.id}')"><span class="${x.done?'d':''}">${x.imp?'⭐ ':''}${esc(x.t)}<small>${tall?new Date(x.d+'T00:00').toLocaleDateString(lc(),{weekday:'short',day:'numeric',month:'short'})+' ':''}${x.tm?'🔔 '+x.tm:''}</small></span>${del('td',x.id)}</div>`).join('')||`<p class="m">${t('empty')}</p>`}</div>`},
+lists(){const box=(a,ti)=>{const l=S[a],dn=l.filter(x=>x.done).length;return `<div class="c"><h3>${ti} (${dn}/${l.length})</h3><div class="bar"><i style="width:${l.length?dn*100/l.length:0}%"></i></div><div class="r">${inp('n'+a,t('item'))}<button class="p s" onclick="V('n${a}')&&addTo('${a}',{n:V('n${a}')})">${t('add')}</button></div>
+${l.map(x=>`<div class="i"><input type="checkbox" ${x.done?'checked':''} onchange="tg('${a}','${x.id}')"><span class="${x.done?'d':''}">${esc(x.n)}</span>${del(a,x.id)}</div>`).join('')}</div>`};
+return box('av','📦 '+t('avail'))+box('pk','🎒 '+t('pack'))+`<div class="c"><h3>${t('cL')}</h3><canvas id="c3"></canvas></div>`},
+cal(){return `<div class="c">${cgrid(sd,'pickC',evm())}</div>${sd?`<div class="c"><h3>${new Date(sd+'T00:00').toLocaleDateString(lc(),{weekday:'long',day:'numeric',month:'long'})}</h3>${(evm()[sd]||[]).map(e=>`<div class="i">${esc(e)}</div>`).join('')||`<p class="m">${t('empty')}</p>`}</div>`:''}`},
+money(){const col=sum(S.con),sp=sum(S.ex),n=S.mem.length||1,sh=sp/n,op=v=>S.mem.map(o=>`<option value="${o.id}" ${o.id==v?'selected':''}>${esc(o.n)}</option>`).join(''),fc=S.con.filter(x=>!mv||x.m==mv),fe=S.ex.filter(x=>!mv||x.p==mv);
+return `<div class="c"><h3>👥 ${t('members')}</h3><div class="r">${inp('mn',t('member'))}<button class="p s" onclick="V('mn')&&addTo('mem',{n:V('mn')})">${t('add')}</button></div>
+<div class="c" style="margin:8px 0 0"><h3>💵 ${t('contrib')}</h3><select id="cm"><option value="">${t('sel')}</option>${op('')}</select><div class="r">${inp('ca',t('amount'),'number')}${inp('cd',t('date'),'date')}</div><button class="p" onclick="V('cm')&&+V('ca')&&addTo('con',{m:V('cm'),a:+V('ca'),d:V('cd')})">${t('add')}</button></div></div>
+<div class="c"><h3>🧾 ${t('exps')}</h3>${inp('et',t('exT'))}<div class="r">${inp('ea',t('amount'),'number')}<select id="ec">${['food','stay','travel','shop','other'].map(k=>`<option value="${k}">${t(k)}</option>`).join('')}</select></div><select id="ep"><option value="">${t('who')}</option>${op('')}</select><button class="p" onclick="V('et')&&+V('ea')&&addTo('ex',{t:V('et'),a:+V('ea'),c:V('ec'),p:V('ep')})">${t('add')}</button></div>
+<div class="c"><h3>🔎 ${t('view')}</h3><select onchange="mv=this.value;R()"><option value="">${t('all')}</option>${op(mv)}</select>${mv?`<p class="m"><b>${nm(mv)}</b> — ${t('contrib')}: ₹${sum(fc)} · ${t('exps')}: ₹${sum(fe)}</p>`:''}
+<h3 style="margin-top:8px">💵 ${t('contrib')}</h3>${fc.map(x=>`<div class="i"><span>${esc(nm(x.m))}<small>${x.d||''}</small></span><b>₹${x.a}</b>${del('con',x.id)}</div>`).join('')||`<p class="m">${t('empty')}</p>`}
+<h3 style="margin-top:8px">🧾 ${t('exps')}</h3>${fe.map(x=>`<div class="i"><span>${esc(x.t)}<small>${t(x.c)} · ${nm(x.p)}</small></span><b>₹${x.a}</b>${del('ex',x.id)}</div>`).join('')||`<p class="m">${t('empty')}</p>`}</div>
+<div class="c"><h3>📊 ${t('coll')}: ₹${col} · ${t('spent')}: ₹${sp} · ${t('bal')}: ₹${col-sp}</h3><p class="m">${t('share')}: ₹${sh.toFixed(0)}</p>
+${S.mem.map(o=>{const c=sum(S.con.filter(x=>x.m==o.id)),ne=c-sh;return `<div class="i"><span>${esc(o.n)}<small>${t('contrib')}: ₹${c}</small></span><b style="color:${ne>=0?'var(--pr)':'var(--rd)'}">${ne>=0?'+':''}₹${ne.toFixed(0)}</b>${del('mem',o.id)}</div>`}).join('')}</div>
+<div class="c"><h3>${t('cC')}</h3><canvas id="c1"></canvas></div><div class="c"><h3>${t('cE')}</h3><canvas id="c2"></canvas></div>`},
+calc(){const k=['C','(',')','⌫','7','8','9','/','4','5','6','*','1','2','3','-','0','.','%','+'];
+return `<div class="c"><div class="ds" id="ds">${esc(cx)||'0'}</div><div class="cb" style="margin-top:8px">${k.map(x=>`<button class="${'/*-+'.includes(x)?'o':''}" onclick="kp('${x}')">${x=='*'?'×':x=='/'?'÷':x}</button>`).join('')}<button class="o" style="grid-column:span 4" onclick="kp('=')">=</button></div></div>`}};
+function kp(k){if(k=='C')cx='';else if(k=='⌫')cx=cx.slice(0,-1);else if(k=='='){try{if(/^[0-9+\-*\/.%() ]+$/.test(cx))cx=String(+(Function('return '+cx.replace(/(\d+\.?\d*)%/g,'($1/100)'))()).toFixed(6))}catch(e){cx='Error'}}else cx=(cx=='Error'?'':cx)+k;$('#ds').textContent=cx||'0'}
+function bar(id,lab,val){const c=$('#'+id);if(!c)return;const w=c.width=c.clientWidth*2,h=c.height=360,x=c.getContext('2d'),tx=getComputedStyle(document.documentElement).getPropertyValue('--tx')||'#000',m=Math.max(1,...val),bw=w/(val.length||1);x.font='22px sans-serif';x.textAlign='center';x.fillStyle=tx;
+if(!val.length){x.fillText('—',w/2,h/2);return}val.forEach((v,i)=>{const bh=(h-90)*v/m;x.fillStyle=PAL[i%6];x.fillRect(i*bw+bw*.2,h-50-bh,bw*.6,bh);x.fillStyle=tx;x.fillText(v,i*bw+bw/2,h-56-bh);x.fillText(lab[i].slice(0,10),i*bw+bw/2,h-16)})}
+function after(){const cat=['food','stay','travel','shop','other'];
+bar('c1',S.mem.map(o=>o.n),S.mem.map(o=>sum(S.con.filter(x=>x.m==o.id))));bar('c2',cat.map(t),cat.map(k=>sum(S.ex.filter(x=>x.c==k))));
+const p=(a)=>a.length?Math.round(a.filter(x=>x.done).length*100/a.length):0;bar('c3',[t('avail')+' %',t('pack')+' %'],[p(S.av),p(S.pk)])}
+function R(){$('#lg').value=S.lang;document.documentElement.lang=S.lang;$('#app').innerHTML=V_[tab]();$('#nv').innerHTML=tabs.map(([k,e])=>`<button class="${k==tab?'a':''}" onclick="tab='${k}';R()"><em>${e}</em>${t(k)}</button>`).join('');after()}
+let tone=null,ac;document.addEventListener('click',()=>{try{ac=ac||new AudioContext()}catch(e){}},{once:true});
+function beep(){try{const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=880;g.gain.value=.25;o.start();o.stop(ac.currentTime+.35)}catch(e){}try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}
+function fire(x){$('#at').textContent=t('ring');$('#ax').textContent=(x.imp?'⭐ ':'')+x.t;$('#ab').textContent=t('ok');$('#al').style.display='flex';clearInterval(tone);beep();tone=setInterval(beep,900);try{Notification.permission=='granted'&&new Notification(t('ring'),{body:x.t})}catch(e){}}
+function stopAl(){clearInterval(tone);$('#al').style.display='none'}
+setInterval(()=>{const n=Date.now();for(const x of S.td)if(!x.done&&!x.fired&&x.d&&x.tm&&new Date(x.d+'T'+x.tm).getTime()<=n){x.fired=1;sv();if(!NP())fire(x);break}},8000);
+const NP=()=>window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()?Capacitor.Plugins.LocalNotifications:null;
+async function nInit(){const N=NP();if(!N)return;try{await N.requestPermissions();const e=await N.checkExactNotificationSetting();if(e.exact_alarm!=='granted')await N.changeExactNotificationSetting();await N.createChannel({id:'alarm',name:'Alarms',importance:5,visibility:1,vibration:true,lights:true})}catch(e){}}
+async function nSch(x){const N=NP();if(!N||!x.d||!x.tm||x.done)return;const at=new Date(x.d+'T'+x.tm);if(at.getTime()<=Date.now())return;if(!x.nid)x.nid=1+Math.floor(Math.random()*2e9);try{await N.schedule({notifications:[{id:x.nid,title:t('ring'),body:(x.imp?'⭐ ':'')+x.t,channelId:'alarm',schedule:{at,allowWhileIdle:true}}]})}catch(e){}}
+async function nCan(x){const N=NP();if(N&&x.nid)try{await N.cancel({notifications:[{id:x.nid}]})}catch(e){}}
+nInit();R();
+</script></body></html>
